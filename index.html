@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101524">
+  <title>little-chemist</title>
+  <link rel="stylesheet" href="list.css">
+  <script defer src="fish-data.js"></script>
+  <script defer src="recipes.js"></script>
+  <script defer src="calculator.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#">⚗ <strong>little-chemist</strong></a><button class="quiet" id="favorites" aria-label="Показать избранные лекарства">☆ Избранное</button></header>
+  <main>
+    <nav class="audience-tabs" aria-label="Специализация"><button data-tab="chemistry" aria-pressed="true">⚗ Химия</button><button data-tab="botany" aria-pressed="false">♧ Ботаника</button></nav>
+    <section class="workspace">
+      <div class="library"><div class="sticky-tools"><section class="global-controls" aria-label="Настройки всей книжки"><label>Кувшины<input id="jugs" type="number" min="1" max="50" value="2"></label><label>Объём<select id="volume"><option value="100">100 u</option><option value="200">200 u</option><option value="240" selected>240 u</option><option value="300">300 u</option><option value="1000">1000 u</option></select></label><label>Шаг<select id="step"><option value="1">1 u</option><option value="5" selected>5 u</option><option value="10">10 u</option></select></label></section><div class="library-toolbar"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Найти лекарство…" aria-label="Поиск рецептов"><kbd>/</kbd></label><span id="result-count" aria-live="polite"></span></div></div><nav id="quick-nav" aria-label="Быстрый переход к разделу"></nav><p class="book-note">Варить этапы отдельно. Излишки и побочные продукты убирать через ХимМастер. Катализаторы отделять и использовать повторно.</p><div id="cards" class="cards"></div><div id="empty" hidden class="empty">Ничего не найдено.</div></div>
+    </section>
+  </main>
+  <dialog id="settings-dialog" aria-labelledby="settings-title"><form id="recipe-settings"><div class="settings-heading"><h2 id="settings-title">Настройки рецепта</h2><button type="button" class="quiet" id="close-settings" aria-label="Закрыть">✕</button></div><div class="global-controls"><label>Кувшины<input id="local-jugs" type="number" min="1" max="50" required></label><label>Объём<select id="local-volume"><option value="100">100 u</option><option value="200">200 u</option><option value="240">240 u</option><option value="300">300 u</option><option value="1000">1000 u</option></select></label><label>Шаг<select id="local-step"><option value="1">1 u</option><option value="5">5 u</option><option value="10">10 u</option></select></label></div><p>Только для этого рецепта. Остальные используют свои или общие настройки.</p><div class="settings-actions"><button type="button" class="quiet" id="reset-settings">Как у всех</button><button type="submit" class="quiet primary">Применить</button></div></form></dialog>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
