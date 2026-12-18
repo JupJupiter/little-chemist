@@ -1,7 +1,7 @@
 # ⚗ little-chemist
 
 Компактная химическая книжка для **SS14**. Удобно держать в узком окне рядом с игрой.
-https://denzzzel2393.github.io/little-chemist/
+https://jupjupiter.github.io/little-chemist/
 
 ### Возможности
 
